@@ -13,7 +13,7 @@ public class SocieteArrayList implements IGestion<Employe>, IRechercheAvancee<Em
     @Override
     public boolean rechercherEmploye(String nom) {
         for (Employe employe : employes) {
-            if (java.util.Objects.equals(nom, employe.getNom())) {
+            if (nom != null && employe.getNom() != null && employe.getNom().equalsIgnoreCase(nom)) {
                 return true;
             }
         }
@@ -44,16 +44,19 @@ public class SocieteArrayList implements IGestion<Employe>, IRechercheAvancee<Em
 
     @Override
     public void trierEmployeParNomDépartementEtGrade() {
-        employes.sort(Comparator.comparing(Employe::getNomDépartement)
+        employes.sort(Comparator.comparing(Employe::getNomDepartement,
+                        Comparator.nullsFirst(String::compareToIgnoreCase))
                 .thenComparingInt(Employe::getGrade)
-                .thenComparing(Employe::getNom));
+                .thenComparing(Employe::getNom, Comparator.nullsFirst(String::compareToIgnoreCase)));
     }
 
     @Override
     public List<Employe> rechercherParDepartement(String nomDepartement) {
         List<Employe> result = new ArrayList<>();
         for (Employe employe : employes) {
-            if (java.util.Objects.equals(nomDepartement, employe.getNomDépartement())) {
+            if (nomDepartement != null
+                    && employe.getNomDepartement() != null
+                    && employe.getNomDepartement().equalsIgnoreCase(nomDepartement)) {
                 result.add(employe);
             }
         }
